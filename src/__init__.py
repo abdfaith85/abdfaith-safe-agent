@@ -1,0 +1,1 @@
+"""Abdfaith Safe Agent package."""

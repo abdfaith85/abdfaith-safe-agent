@@ -1,0 +1,8 @@
+# Abdfaith Safe Agent — dependencies (v0.1.0)
+# Python 3.10+ required. No API keys or secrets in this file.
+
+pyyaml>=6.0
+requests>=2.31
+
+# Dev only (tests)
+pytest>=8.0

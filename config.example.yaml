@@ -1,0 +1,44 @@
+# Abdfaith Safe Agent — example configuration
+# Copy to config.yaml and edit. NEVER commit config.yaml (it is gitignored).
+# Never put real API keys in this file; use environment variables instead.
+
+agent:
+  name: "وكيل عبد الإيمان الآمن"
+  language: ar          # ar | en — Arabic first
+  timezone: "Asia/Amman"
+
+sandbox:
+  # The ONLY folder the files skill may read. Everything outside is denied.
+  allowed_files_dir: "~/safe-agent-files"
+  max_file_size_kb: 512
+  allow_network: true   # web search only, read-only
+  allow_shell: false    # always false in v0.1 — no shell commands, ever
+
+permissions:
+  # Ask in plain language before every sensitive action (default: true).
+  ask_before_sensitive: true
+  # Remember "always allow" grants per skill, stored locally in data/grants.json
+  remember_grants: true
+
+skills:
+  # Only these 5 skills are enabled in v0.1. Add a skill here ONLY after
+  # it passes the vetting checklist in SECURITY.md.
+  enabled:
+    - calendar
+    - files
+    - web_search
+    - notes
+    - reminders
+
+storage:
+  # Local JSON storage, on your device only.
+  data_dir: "./data"
+
+channels:
+  # Telegram / WhatsApp arrive in v0.2.0. Terminal mode works now.
+  terminal: true
+  telegram:
+    enabled: false
+    # token: set via env var SAFE_AGENT_TELEGRAM_TOKEN, never here
+  whatsapp:
+    enabled: false
